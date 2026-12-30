@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Electrical Hub — Image to PDF, Load Calculator & Study Notes</title>
+  <meta name="description" content="Free all-in-one Electrical Hub for ITI, Diploma & B.Tech students, teachers, and technicians. Convert notes to A4 PDF, calculate 1-phase/3-phase load & current, plan lighting fixtures, and check IS wire colour codes." />
+  <meta name="keywords" content="Electrical Hub, Image to PDF, Electrical Load Calculator, MCB Calculator, Lighting Fixture Layout, ITI Electrical Notes, Diploma Electrical, IS Wire Colour Code" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Electrical Hub" />
+
+  <!-- Apna Google Search Console code yahan paste karein -->
+  <meta name="google-site-verification" content="YAHAN_APNA_GSC_CODE_PASTE_KAREIN" />
+
+  <meta property="og:title" content="Electrical Hub — Student & Teacher Portal" />
+  <meta property="og:description" content="Notes to A4 PDF converter, Load/Current calculator, Fixture layout planner & daily electrical notes." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-2: #d97706;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: #0f172a; color: #fff; padding: 18px 20px; position: sticky; top: 0; z-index: 20; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+    .head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 3px 0 0; font-size: 12px; color: #cbd5e1; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .tab { border: 1px solid #334155; background: #1e293b; color: #e2e8f0; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    main { padding: 22px 0 40px; }
+    section.panel { display: none; }
+    section.panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: #fff; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .btn { border: 0; border-radius: 6px; padding: 10px 14px; font-size: 14px; cursor: pointer; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn.secondary { background: #334155; }
+    .btn.wa { background: #15803d; }
+    .btn.warn { background: var(--accent-2); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-top: 12px; font-size: 14px; }
+    .img-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .img-item { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: #f8fafc; text-align: center; }
+    .img-item img { width: 100%; height: 100px; object-fit: cover; border-radius: 4px; }
+    .fixture-grid { display: grid; gap: 6px; margin-top: 12px; padding: 14px; background: #0f172a; border-radius: 8px; }
+    .bulb { background: #fef08a; color: #713f12; border-radius: 999px; height: 28px; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+    .note-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; background: #fff; }
+    .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #ccfbf1; color: #0f766e; font-weight: 700; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e2e8f
